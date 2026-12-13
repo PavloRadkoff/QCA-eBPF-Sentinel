@@ -1,0 +1,3 @@
+# Core eBPF Ring Buffer loader uses Python standard library ctypes + system libbpf.so.1
+# Optional utilities for extended telemetry formatting:
+psutil>=5.9.0

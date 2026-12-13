@@ -1,0 +1,25 @@
+name: QCA eBPF Build & Index CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install eBPF toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang llvm libbpf-dev linux-libc-dev python3
+
+      - name: Compile eBPF RingBuffer probe
+        run: make all
+
+      - name: Verify documentation index integrity
+        run: python3 scripts/build_index.py
